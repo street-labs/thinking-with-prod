@@ -7,14 +7,14 @@
 <meta name="description" content="Thinking With… A Rhetorical Theory Podcast. Coming soon." />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..600&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Vollkorn:ital,wght@0,400..900;1,400..900&family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..600&display=swap" rel="stylesheet" />
 <style>
   :root {
     --paper: #faf6ee;
     --ink: #1c1916;
     --ink-soft: #4c4439;
     --ink-faint: #756b5c;
-    --display: 'Fraunces', Georgia, 'Times New Roman', serif;
+    --display: 'Vollkorn', Georgia, 'Times New Roman', serif;
     --body: 'Newsreader', Georgia, serif;
   }
   @media (prefers-color-scheme: dark) {
@@ -140,6 +140,7 @@
   .notify button:hover:not(:disabled) { background: var(--ink); color: var(--paper); }
   .notify button:disabled { opacity: 0.55; cursor: default; }
   .hp { position: absolute; left: -9999px; width: 1px; height: 1px; }
+  .notify .cf-turnstile { flex-basis: 100%; display: flex; justify-content: center; }
   .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
 
   @media (prefers-reduced-motion: reduce) {
@@ -166,8 +167,10 @@
     <input id="notify-email" name="email" type="email" required placeholder="you@example.com" autocomplete="email" />
     <input class="hp" type="text" name="company" tabindex="-1" autocomplete="off" aria-hidden="true" />
     <button type="submit">Notify me</button>
+    <div class="cf-turnstile" data-sitekey="0x4AAAAAAG697Vp-yT--oY_5" data-action="subscribe"></div>
   </form>
 </main>
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 <script>
   // Subscribes to the launch list (separate Resend audience; never sees the
   // staging digest). See scripts/subscribe-proxy/worker.js, audience: 'launch'.
@@ -186,11 +189,17 @@
           email: input.value,
           audience: 'launch',
           company: form.querySelector('.hp').value,
+          turnstileToken:
+            window.turnstile?.getResponse?.() ??
+            form.querySelector('input[name="cf-turnstile-response"]')?.value ??
+            '',
         }),
       });
       button.textContent = res.ok ? "You're on the list" : 'Try again later';
     } catch {
       button.textContent = 'Try again later';
+    } finally {
+      window.turnstile?.reset?.();
     }
   });
 </script>
