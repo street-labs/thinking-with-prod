@@ -1,207 +1,196 @@
-<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Thinking With… — Coming Soon</title>
-<meta name="description" content="Thinking With… A Rhetorical Theory Podcast. Coming soon." />
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Vollkorn:ital,wght@0,400..900;1,400..900&family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..600&display=swap" rel="stylesheet" />
-<style>
-  :root {
-    --paper: #faf6ee;
-    --ink: #1c1916;
-    --ink-soft: #4c4439;
-    --ink-faint: #756b5c;
-    --display: 'Vollkorn', Georgia, 'Times New Roman', serif;
-    --body: 'Newsreader', Georgia, serif;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --paper: #15171a;
-      --ink: #ece3d4;
-      --ink-soft: #c3bbac;
-      --ink-faint: #938b7d;
-    }
-  }
-  * { margin: 0; box-sizing: border-box; }
-  html, body { height: 100%; }
-  body {
-    background: var(--paper);
-    color: var(--ink);
-    font-family: var(--body);
-    display: grid;
-    place-items: center;
-    padding: 2rem;
-    text-align: center;
-  }
-
-  /* masthead: completely still */
-  .masthead {
-    font-family: var(--display);
-    font-weight: 400;
-    font-size: clamp(2.75rem, 8vw, 5rem);
-    line-height: 1.08;
-    letter-spacing: -0.01em;
-  }
-
-  /* rotating names: fixed-height line, gentle fade + rise + settle */
-  .thinkers {
-    height: 2.1em;
-    margin-top: 1.1rem;
-    font-family: var(--display);
-    font-style: italic;
-    font-weight: 340;
-    font-size: clamp(1.5rem, 4.2vw, 2.4rem);
-    color: var(--ink-soft);
-    position: relative;
-  }
-  .thinkers span {
-    position: absolute;
-    inset: 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    opacity: 0;
-    filter: blur(6px);
-    transform: translateY(0.45em);
-    animation: reveal 12s cubic-bezier(0.22, 0.61, 0.36, 1) infinite;
-  }
-  .thinkers span:nth-child(1) { animation-delay: 0s; }
-  .thinkers span:nth-child(2) { animation-delay: 2.4s; }
-  .thinkers span:nth-child(3) { animation-delay: 4.8s; }
-  .thinkers span:nth-child(4) { animation-delay: 7.2s; }
-  .thinkers span:nth-child(5) { animation-delay: 9.6s; }
-  /* 12s cycle, name every 2.4s, 0.6s crossfades: each name fades out exactly as the next fades in */
-  @keyframes reveal {
-    0%     { opacity: 0; filter: blur(6px); transform: translateY(0.45em); }
-    5%     { opacity: 1; filter: blur(0);  transform: translateY(0); }
-    20%    { opacity: 1; filter: blur(0);  transform: translateY(0); }
-    26.7%  { opacity: 0; filter: blur(6px); transform: translateY(-0.4em); }
-    100%   { opacity: 0; filter: blur(6px); transform: translateY(-0.4em); }
-  }
-
-  .rule {
-    width: 3.5rem;
-    height: 1px;
-    background: var(--ink-faint);
-    opacity: 0.5;
-    margin: 3rem auto 0;
-    animation: rule-in 1.6s 0.8s both cubic-bezier(0.22, 0.61, 0.36, 1);
-  }
-  @keyframes rule-in { from { opacity: 0; width: 0; } }
-
-  .soon {
-    margin-top: 1.6rem;
-    font-size: 0.95rem;
-    letter-spacing: 0.32em;
-    text-transform: uppercase;
-    color: var(--ink-faint);
-    animation: rise 1.4s 1.2s both cubic-bezier(0.22, 0.61, 0.36, 1);
-  }
-  @keyframes rise { from { opacity: 0; transform: translateY(0.6em); } }
-
-  /* notify form: sits below "Coming Soon", same typographic register */
-  .notify {
-    margin-top: 3rem;
-    display: flex;
-    gap: 0.6rem;
-    justify-content: center;
-    flex-wrap: wrap;
-    animation: rise 1.4s 1.6s both cubic-bezier(0.22, 0.61, 0.36, 1);
-  }
-  .notify input {
-    font-family: var(--body);
-    font-size: 1rem;
-    color: var(--ink);
-    background: transparent;
-    border: 1px solid var(--ink-faint);
-    border-radius: 999px;
-    padding: 0.65rem 1.2rem;
-    width: min(18rem, 100%);
-    text-align: center;
-  }
-  .notify input::placeholder { color: var(--ink-faint); }
-  .notify input:focus { outline: 2px solid var(--ink-soft); outline-offset: 2px; }
-  .notify button {
-    font-family: var(--body);
-    font-size: 0.8rem;
-    letter-spacing: 0.28em;
-    text-transform: uppercase;
-    color: var(--ink);
-    background: transparent;
-    border: 1px solid var(--ink);
-    border-radius: 999px;
-    padding: 0.72rem 1.5rem;
-    cursor: pointer;
-    transition: background 0.2s, color 0.2s;
-  }
-  .notify button:hover:not(:disabled) { background: var(--ink); color: var(--paper); }
-  .notify button:disabled { opacity: 0.55; cursor: default; }
-  .hp { position: absolute; left: -9999px; width: 1px; height: 1px; }
-  .notify .cf-turnstile { flex-basis: 100%; display: flex; justify-content: center; }
-  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
-
-  @media (prefers-reduced-motion: reduce) {
-    .thinkers span { animation: none; position: static; display: none; filter: none; transform: none; }
-    .thinkers span:nth-child(1) { display: flex; opacity: 1; }
-    .rule, .soon, .notify { animation: none; }
-  }
-</style>
-</head>
-<body>
-<main>
-  <h1 class="masthead">Thinking With…</h1>
-  <p class="thinkers" aria-label="thinking with the philosophers">
-    <span>Derrida</span>
-    <span>Nietzsche</span>
-    <span>Hegel</span>
-    <span>Heidegger</span>
-    <span>Deleuze</span>
-  </p>
-  <div class="rule" aria-hidden="true"></div>
-  <p class="soon">Coming Soon</p>
-  <form class="notify" action="#" data-endpoint="https://thinkingwith-subscribe.leannehindman.workers.dev">
-    <label class="sr-only" for="notify-email">Email address</label>
-    <input id="notify-email" name="email" type="email" required placeholder="you@example.com" autocomplete="email" />
-    <input class="hp" type="text" name="company" tabindex="-1" autocomplete="off" aria-hidden="true" />
-    <button type="submit">Notify me</button>
-    <div class="cf-turnstile" data-sitekey="0x4AAAAAAG697Vp-yT--oY_5" data-action="subscribe"></div>
-  </form>
-</main>
-<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
-<script>
-  // Subscribes to the launch list (separate Resend audience; never sees the
-  // staging digest). See scripts/subscribe-proxy/worker.js, audience: 'launch'.
-  const form = document.querySelector('.notify');
-  form.addEventListener('submit', async (e) => {
-    e.preventDefault();
-    const input = form.querySelector('input[name=email]');
-    const button = form.querySelector('button');
-    if (!input.reportValidity()) return;
-    button.disabled = true;
-    try {
-      const res = await fetch(form.dataset.endpoint, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          email: input.value,
-          audience: 'launch',
-          company: form.querySelector('.hp').value,
-          turnstileToken:
-            window.turnstile?.getResponse?.() ??
-            form.querySelector('input[name="cf-turnstile-response"]')?.value ??
-            '',
-        }),
+<!DOCTYPE html><html lang="en"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><script>
+      (() => {
+        try {
+          const stored = localStorage.getItem('theme');
+          const theme =
+            stored ||
+            (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+          document.documentElement.setAttribute('data-theme', theme);
+          const meta = { light: '#ffffff', dark: '#15171a' };
+          document.documentElement.dataset.themeColor = meta[theme] || meta.light;
+        } catch (e) {}
+      })();
+    </script><title>Thinking With… A place for figuring things out.</title><meta name="description" content="“Thinking With…” takes a major work of philosophy each season and reads it slowly, generously, and together. Three teachers of rhetorical theory follow the text where it leads, less to explain it than to think alongside it."><link rel="canonical" href="https://thinkingwith.org/"><meta property="og:type" content="website"><meta property="og:title" content="Thinking With… A place for figuring things out."><meta property="og:description" content="“Thinking With…” takes a major work of philosophy each season and reads it slowly, generously, and together. Three teachers of rhetorical theory follow the text where it leads, less to explain it than to think alongside it."><meta property="og:image" content="https://thinkingwith.org/covers/site-card.png"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" id="theme-color" content="#ffffff"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/rss+xml" title="Thinking With…" href="https://anchor.fm/s/4d44a168/podcast/rss"><script data-goatcounter="https://thinkingwith.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script><link rel="stylesheet" href="/_astro/about.fPSOArv_.css">
+<link rel="stylesheet" href="/_astro/index.B-beJ_zK.css">
+<link rel="stylesheet" href="/_astro/index.BBNz7IjO.css">
+<link rel="stylesheet" href="/_astro/index.CSWoOBda.css">
+<link rel="stylesheet" href="/_astro/index.W6yV6pTI.css"><script type="module">const e=document.querySelector(".hw"),c=e?.querySelector(".hw-trigger"),n=t=>{e?.classList.toggle("open",t),c?.setAttribute("aria-expanded",String(t))};c?.addEventListener("click",()=>n(!e.classList.contains("open")));e?.querySelector(".hw-note")?.addEventListener("click",()=>n(!1));document.addEventListener("click",t=>{e&&!e.contains(t.target)&&n(!1)});
+</script></head> <body> <a href="#main" class="skip">Skip to content</a> <header class="site-header" data-astro-cid-dmqpwcec> <div class="wrap bar" data-astro-cid-dmqpwcec> <a class="brand" href="/" aria-label="Thinking With… home" data-astro-cid-dmqpwcec> <span class="brand-mark" data-astro-cid-dmqpwcec><span class="brand-word" data-astro-cid-dmqpwcec>Thinking</span><span class="brand-with" data-astro-cid-dmqpwcec>With</span><span class="ellip" data-astro-cid-dmqpwcec>…</span></span> <span class="brand-sub" data-astro-cid-dmqpwcec>A place for figuring things out.</span> </a> <nav class="nav nav--featured" aria-label="Featured" data-astro-cid-dmqpwcec> <div class="dropdown" data-astro-cid-dmqpwcec> <a href="/podcasts" class="nav-link" data-astro-cid-dmqpwcec>Podcasts</a> <div class="dropdown-panel" data-astro-cid-dmqpwcec> <a href="/seasons/the-gay-science" class="dropdown-link" data-astro-cid-dmqpwcec>Season of the Nietzsche</a><a href="/seasons/derrida" class="dropdown-link" data-astro-cid-dmqpwcec>Truth or Derrida</a><a href="/seasons/what-is-called-thinking" class="dropdown-link" data-astro-cid-dmqpwcec>The Heidegger Files</a><a href="/seasons/the-logic-of-sense" class="dropdown-link" data-astro-cid-dmqpwcec>Deleuze Cast</a><a href="/seasons/phenomenology-of-spirit" class="dropdown-link" data-astro-cid-dmqpwcec>The Hegel Tapes</a><a href="/episodes/a-response-to-bo-burnhams-inside" class="dropdown-link" data-astro-cid-dmqpwcec>Bo Burnham’s Inside</a> </div> </div><div class="dropdown" data-astro-cid-dmqpwcec> <a href="/writing" class="nav-link" data-astro-cid-dmqpwcec>Writings</a> <div class="dropdown-panel" data-astro-cid-dmqpwcec> <a href="/provocations" class="dropdown-link" data-astro-cid-dmqpwcec>Provocations</a><a href="/tags/lectures" class="dropdown-link" data-astro-cid-dmqpwcec>Lectures</a><a href="/echoes" class="dropdown-link" data-astro-cid-dmqpwcec>Echoes</a><a href="/tags/essays" class="dropdown-link" data-astro-cid-dmqpwcec>Essays</a> </div> </div> </nav> <nav class="nav nav--utility" aria-label="Primary" data-astro-cid-dmqpwcec> <a href="/links" class="nav-link" data-astro-cid-dmqpwcec>Links</a><a href="/about" class="nav-link" data-astro-cid-dmqpwcec>About</a><a href="/contact" class="nav-link" data-astro-cid-dmqpwcec>Contact</a> <button type="button" class="theme-toggle" data-theme-toggle aria-label="Toggle dark mode" data-astro-cid-dmqpwcec> <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" data-astro-cid-dmqpwcec><circle cx="12" cy="12" r="4.5" data-astro-cid-dmqpwcec></circle><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4" data-astro-cid-dmqpwcec></path></svg> <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" data-astro-cid-dmqpwcec><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" data-astro-cid-dmqpwcec></path></svg> </button> <a href="/contact#subscribe" class="btn btn--primary nav-cta" data-astro-cid-dmqpwcec>Subscribe</a> </nav> <details class="menu" data-astro-cid-dmqpwcec> <summary aria-label="Menu" data-astro-cid-dmqpwcec><span data-astro-cid-dmqpwcec></span><span data-astro-cid-dmqpwcec></span><span data-astro-cid-dmqpwcec></span></summary> <div class="menu-panel" data-astro-cid-dmqpwcec> <a href="/podcasts" class="nav-link" data-astro-cid-dmqpwcec>Podcasts</a><a href="/writing" class="nav-link" data-astro-cid-dmqpwcec>Writings</a><a href="/links" class="nav-link" data-astro-cid-dmqpwcec>Links</a><a href="/about" class="nav-link" data-astro-cid-dmqpwcec>About</a><a href="/contact" class="nav-link" data-astro-cid-dmqpwcec>Contact</a> <button type="button" class="theme-toggle theme-toggle--row" data-theme-toggle aria-label="Toggle dark mode" data-astro-cid-dmqpwcec> <span class="tt-label" data-astro-cid-dmqpwcec>Dark mode</span> <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" data-astro-cid-dmqpwcec><circle cx="12" cy="12" r="4.5" data-astro-cid-dmqpwcec></circle><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4" data-astro-cid-dmqpwcec></path></svg> <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" data-astro-cid-dmqpwcec><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" data-astro-cid-dmqpwcec></path></svg> </button> <a href="/contact#subscribe" class="btn btn--primary" data-astro-cid-dmqpwcec>Subscribe</a> </div> </details> </div> </header>  <script>
+  (() => {
+    const root = document.documentElement;
+    const meta = document.getElementById('theme-color');
+    const colors = { light: '#ffffff', dark: '#15171a' };
+    const sync = () => {
+      const t = root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+      if (meta) meta.setAttribute('content', colors[t]);
+    };
+    sync();
+    // click anywhere outside the menu closes it
+    document.addEventListener('click', (e) => {
+      document.querySelectorAll('details.menu[open]').forEach((d) => {
+        if (!d.contains(e.target)) d.removeAttribute('open');
       });
-      button.textContent = res.ok ? "You're on the list" : 'Try again later';
-    } catch {
-      button.textContent = 'Try again later';
-    } finally {
-      window.turnstile?.reset?.();
-    }
-  });
-</script>
-</body>
-</html>
+    });
+    document.querySelectorAll('[data-theme-toggle]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        root.setAttribute('data-theme', next);
+        try { localStorage.setItem('theme', next); } catch (e) {}
+        sync();
+      });
+    });
+  })();
+</script> <main id="main">   <section class="featured water" aria-roledescription="carousel" aria-label="Latest publications" data-featured data-astro-cid-pewcyc2u> <div class="wrap featured-inner" data-astro-cid-pewcyc2u> <div class="slides" data-astro-cid-pewcyc2u> <div style="--cover:url(/covers/diogenes-hero-2026-12.jpg); --focus:center" href="/about" aria-hidden="false" data-astro-cid-z6iz3sfq class="hc-slide active hero-card"><a class="hc-stretch" href="/about" aria-label="Welcome to ThinkingWith…" data-astro-cid-z6iz3sfq></a><div class="hc-art" data-astro-cid-z6iz3sfq></div><div class="hc-text" data-astro-cid-z6iz3sfq>  <h2 class="hc-title" data-astro-cid-z6iz3sfq>Welcome to <span class="hc-brand">Thinking</span><span class="hc-brand-with">With</span><span class="hc-brand-ellip">…</span></h2> <p class="hc-tagline" data-astro-cid-z6iz3sfq>This is a place for thinking together, experimentally and joyfully. Explore our podcasts, lectures, essays, and provocations. But also <a href="/contact">reach out to us</a>. This site exists as a gathering place to think with each other.</p>  </div> </div> <a href="/provocations" class="slide prov" data-kind="provocations" style="--cover:url(/covers/provocations-card.jpg)" data-slide="1" aria-hidden="true" tabindex="-1" data-astro-cid-pewcyc2u>  <div class="prov-art" aria-hidden="true" data-astro-cid-pewcyc2u></div> <div class="prov-pane" data-astro-cid-pewcyc2u> <span class="tag-art" data-astro-cid-5vzo3u7m>Provocations</span>  <h2 class="slide-title" data-astro-cid-pewcyc2u>December 17, 2026</h2> <span class="slide-desc" data-astro-cid-pewcyc2u>People often say that certain writers and thinkers “speak to them,” implying a kind of resonance between two different idioms.  In some cases, this is imprecise.  Certain writers actually teach us to think and speak so fundamentally that they become the condition for “our own” idiom.  In these cases, they don’t so much speak to us, as allow us to speak.</span> </div>  </a><div style="--cover:url(/covers/peitho-hero-2026-12.jpg); --focus:center" href="/writing/the-pleasure-of-being-persuaded" aria-hidden="true" tabindex="-1" data-astro-cid-z6iz3sfq class="hc-slide hero-card"><a class="hc-stretch" href="/writing/the-pleasure-of-being-persuaded" aria-label="The Pleasure of Being Persuaded" data-astro-cid-z6iz3sfq></a><div class="hc-art" data-astro-cid-z6iz3sfq></div><div class="hc-text" data-astro-cid-z6iz3sfq> <span class="hc-byline" data-astro-cid-z6iz3sfq>Essay</span> <h2 class="hc-title" data-astro-cid-z6iz3sfq>The Pleasure of Being Persuaded</h2> <p class="hc-tagline" data-astro-cid-z6iz3sfq>On learning rhetoric to avoid being duped — and then learning, against the grain of critique, to enjoy it.</p> <span class="hc-author" data-astro-cid-z6iz3sfq> <img class="hc-avatar" src="/nathaniel-street.jpg" alt="" width="32" height="32" data-astro-cid-z6iz3sfq> <a class="hc-author-link" href="/about/nathaniel-street" data-astro-cid-z6iz3sfq>Nathaniel Street</a> </span> </div> </div> <a href="/tags/lectures" class="slide shot" data-kind="lectures" style="--cover:url(/covers/lecture-rhetorical-language.jpg)" aria-label="Rhetorical Language: How Words Do Things To Us" data-slide="3" aria-hidden="true" tabindex="-1" data-astro-cid-pewcyc2u>  </a> <div class="hw" data-astro-cid-w6u5dlqf> <!-- wax-impression relief: specular rim light + dark upper shade driven by
+       the glyph alpha (bf5aab2c, 2026-12) --> <svg width="0" height="0" aria-hidden="true" style="position:absolute" data-astro-cid-w6u5dlqf> <defs data-astro-cid-w6u5dlqf> <filter id="wax-emboss" x="-40%" y="-40%" width="180%" height="180%" color-interpolation-filters="sRGB" data-astro-cid-w6u5dlqf> <feGaussianBlur in="SourceAlpha" stdDeviation="1.2" result="blur" data-astro-cid-w6u5dlqf></feGaussianBlur> <feSpecularLighting in="blur" surfaceScale="4" specularConstant="1.05" specularExponent="14" lighting-color="#ffd2b8" result="spec" data-astro-cid-w6u5dlqf> <feDistantLight azimuth="135" elevation="38" data-astro-cid-w6u5dlqf></feDistantLight> </feSpecularLighting> <feComposite in="spec" in2="SourceAlpha" operator="in" result="specCut" data-astro-cid-w6u5dlqf></feComposite> <feGaussianBlur in="SourceAlpha" stdDeviation="0.7" result="blur2" data-astro-cid-w6u5dlqf></feGaussianBlur> <feOffset in="blur2" dx="0" dy="-1" result="off" data-astro-cid-w6u5dlqf></feOffset> <feFlood flood-color="#140000" flood-opacity="0.9" result="dark" data-astro-cid-w6u5dlqf></feFlood> <feComposite in="dark" in2="off" operator="in" result="shade" data-astro-cid-w6u5dlqf></feComposite> <feMerge data-astro-cid-w6u5dlqf> <feMergeNode in="shade" data-astro-cid-w6u5dlqf></feMergeNode> <feMergeNode in="SourceGraphic" data-astro-cid-w6u5dlqf></feMergeNode> <feMergeNode in="specCut" data-astro-cid-w6u5dlqf></feMergeNode> </feMerge> </filter> </defs> </svg> <button class="hw-trigger" type="button" aria-describedby="hw-note" aria-expanded="false" data-astro-cid-w6u5dlqf> <span class="hw-label" data-astro-cid-w6u5dlqf> <span class="hw-words" data-astro-cid-w6u5dlqf><span data-astro-cid-w6u5dlqf>Human</span><span data-astro-cid-w6u5dlqf>Words</span><span data-astro-cid-w6u5dlqf>Only</span></span> </span> </button> <div class="hw-note" id="hw-note" role="note" data-astro-cid-w6u5dlqf> <span class="hw-roll" data-astro-cid-w6u5dlqf> <span class="hw-roll-inner" data-astro-cid-w6u5dlqf> <span class="hw-title" data-astro-cid-w6u5dlqf>The Practice</span> We believe it is important to take responsibility for the words we generate, to get involved with language in the practice of writing. But writing involves us with more histories and more technologies than anyone can possibly account for. All of our reading and writing has been technological for our entire lives, and the recent history of LLMs (which were trained in part on our writing as well) means the entanglements are even more complex. There can be no “purity” of the “Human Words Only” type. There can, however, be an acknowledgement of the responsibility we assume when writing, and the promise that the three of us were involved with generating, composing, and revising every word on these pages - and we expect the same of our contributors. </span> </span> </div> </div>   </div> <div class="dots" role="tablist" aria-label="Choose a publication" data-astro-cid-pewcyc2u> <button type="button" class="dot active" data-dot="0" role="tab" aria-selected="true" aria-label="Show: Welcome to <span class=&#34;hc-brand&#34;>Thinking</span><span class=&#34;hc-brand-with&#34;>With</span><span class=&#34;hc-brand-ellip&#34;>…</span>" data-astro-cid-pewcyc2u></button><button type="button" class="dot" data-dot="1" role="tab" aria-selected="false" aria-label="Show: December 17, 2026" data-astro-cid-pewcyc2u></button><button type="button" class="dot" data-dot="2" role="tab" aria-selected="false" aria-label="Show: The Pleasure of Being Persuaded" data-astro-cid-pewcyc2u></button><button type="button" class="dot" data-dot="3" role="tab" aria-selected="false" aria-label="Show: Rhetorical Language: How Words Do Things To Us" data-astro-cid-pewcyc2u></button> </div> </div> </section>  <script>
+  (() => {
+    const root = document.querySelector('[data-featured]');
+    if (!root) return;
+    const slides = Array.from(root.querySelectorAll('.slide, .hc-slide'));
+    const dots = Array.from(root.querySelectorAll('.dot'));
+    if (slides.length < 2) return;
+
+    let current = 0;
+    let timer = null;
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    const show = (n) => {
+      current = (n + slides.length) % slides.length;
+      slides.forEach((s, i) => {
+        const on = i === current;
+        s.classList.toggle('active', on);
+        s.setAttribute('aria-hidden', on ? 'false' : 'true');
+        if (on) s.removeAttribute('tabindex');
+        else s.setAttribute('tabindex', '-1');
+      });
+      dots.forEach((d, i) => {
+        d.classList.toggle('active', i === current);
+        d.setAttribute('aria-selected', i === current ? 'true' : 'false');
+      });
+    };
+
+    // First panel holds 12s, later switches 6s (bf5aab2c, 2026-12)
+    const tick = () => { timer = null; show(current + 1); start(); };
+    const start = () => {
+      if (reduce || timer) return;
+      timer = window.setTimeout(tick, current === 0 ? 12000 : 6000);
+    };
+    const stop = () => { if (timer) { clearTimeout(timer); timer = null; } };
+
+    dots.forEach((d, i) =>
+      d.addEventListener('click', () => { stop(); show(i); start(); })
+    );
+    // Pause zone is the visible card + dots, not the section: the section
+    // spans the full window width and ~80% of the viewport height, so
+    // hovering almost anywhere on the page paused the carousel (Leanne,
+    // 2026-09). focusin/focusout stay on root - they bubble.
+    root.querySelectorAll('.slides, .dots').forEach((el) => {
+      el.addEventListener('mouseenter', stop);
+      el.addEventListener('mouseleave', start);
+    });
+    root.addEventListener('focusin', stop);
+    root.addEventListener('focusout', start);
+
+    // ponytail: swipe = touchend delta, no pointer lib; add drag preview if needed
+    let touchX = null;
+    root.addEventListener('touchstart', (e) => { touchX = e.touches[0].clientX; }, { passive: true });
+    root.addEventListener('touchend', (e) => {
+      if (touchX === null) return;
+      const dx = e.changedTouches[0].clientX - touchX;
+      touchX = null;
+      if (Math.abs(dx) > 40) { stop(); show(current + (dx < 0 ? 1 : -1)); start(); }
+    }, { passive: true });
+
+    // Deep link (nstreet, 2026-10): ?slide=provocations opens the carousel on
+    // the provocation card and holds it there - no autoplay; dots and swipe
+    // still work. Used by the email digest's clickable prov card.
+    const want = new URLSearchParams(location.search).get('slide');
+    const deep = want ? slides.findIndex((s) => s.dataset.kind === want) : -1;
+    if (deep > 0) { show(deep); return; }
+
+    start();
+  })();
+</script>  <section class="section latest water" data-astro-cid-j7pv25f6> <div class="wrap" data-astro-cid-j7pv25f6> <div class="row-head" data-astro-cid-j7pv25f6> <div data-astro-cid-j7pv25f6> <p class="eyebrow" data-astro-cid-j7pv25f6>The Latest</p> </div> </div> <div class="latest-grid" data-astro-cid-j7pv25f6> <a class="scard" href="/seasons/the-gay-science" style="--accent:#B4392F; --accent-ink:#F6F0E1" data-astro-cid-gwcaf7bw> <div class="scard-cover" data-astro-cid-gwcaf7bw> <img src="/covers/season-5.png" alt="Season of the Nietzsche — season 5 cover art" loading="lazy" width="600" height="600" data-astro-cid-gwcaf7bw>  </div> <div class="scard-body" data-astro-cid-gwcaf7bw>  <span class="scard-no" data-astro-cid-gwcaf7bw>Season 5</span> <h3 class="scard-title" data-astro-cid-gwcaf7bw>Season of the Nietzsche</h3> <p class="scard-work" data-astro-cid-gwcaf7bw>Thinking With… Friedrich Nietzsche’s <em data-astro-cid-gwcaf7bw>The Gay Science</em></p>  </div> </a> <a class="scard" href="/seasons/derrida" style="--accent:#D2782E; --accent-ink:#231a12" data-astro-cid-gwcaf7bw> <div class="scard-cover" data-astro-cid-gwcaf7bw> <img src="/covers/season-4.jpg" alt="Truth or Derrida — season 4 cover art" loading="lazy" width="600" height="600" data-astro-cid-gwcaf7bw>  </div> <div class="scard-body" data-astro-cid-gwcaf7bw>  <span class="scard-no" data-astro-cid-gwcaf7bw>Season 4</span> <h3 class="scard-title" data-astro-cid-gwcaf7bw>Truth or Derrida</h3> <p class="scard-work" data-astro-cid-gwcaf7bw>Thinking With… Selections from Jacques Derrida</p>  </div> </a> <a class="scard" href="/seasons/what-is-called-thinking" style="--accent:#E4B53B; --accent-ink:#231a12" data-astro-cid-gwcaf7bw> <div class="scard-cover" data-astro-cid-gwcaf7bw> <img src="/covers/season-3.png" alt="The Heidegger Files — season 3 cover art" loading="lazy" width="600" height="600" data-astro-cid-gwcaf7bw>  </div> <div class="scard-body" data-astro-cid-gwcaf7bw>  <span class="scard-no" data-astro-cid-gwcaf7bw>Season 3</span> <h3 class="scard-title" data-astro-cid-gwcaf7bw>The Heidegger Files</h3> <p class="scard-work" data-astro-cid-gwcaf7bw>Thinking With… Martin Heidegger’s <em data-astro-cid-gwcaf7bw>What Is Called Thinking?</em></p>  </div> </a>  </div> <a class="prov-card lecture-shot" style="--cover:url(/covers/lecture-whose-attention.jpg)" href="/tags/lectures" aria-label="Whose Attention Is It? How Recommendations and Predictions Become Control" data-astro-cid-j7pv25f6></a> <div class="latest-grid" data-astro-cid-j7pv25f6> <a class="scard" href="/seasons/the-logic-of-sense" style="--accent:#6E79E0; --accent-ink:#F6F0E1" data-astro-cid-gwcaf7bw> <div class="scard-cover" data-astro-cid-gwcaf7bw> <img src="/covers/season-2.jpg" alt="Deleuze Cast — season 2 cover art" loading="lazy" width="600" height="600" data-astro-cid-gwcaf7bw>  </div> <div class="scard-body" data-astro-cid-gwcaf7bw>  <span class="scard-no" data-astro-cid-gwcaf7bw>Season 2</span> <h3 class="scard-title" data-astro-cid-gwcaf7bw>Deleuze Cast</h3> <p class="scard-work" data-astro-cid-gwcaf7bw>Thinking With… Gilles Deleuze’s <em data-astro-cid-gwcaf7bw>The Logic of Sense</em></p>  </div> </a> <a class="scard" href="/seasons/phenomenology-of-spirit" style="--accent:#C25B45; --accent-ink:#F6F0E1" data-astro-cid-gwcaf7bw> <div class="scard-cover" data-astro-cid-gwcaf7bw> <img src="/covers/season-1.jpg" alt="The Hegel Tapes — season 1 cover art" loading="lazy" width="600" height="600" data-astro-cid-gwcaf7bw>  </div> <div class="scard-body" data-astro-cid-gwcaf7bw>  <span class="scard-no" data-astro-cid-gwcaf7bw>Season 1</span> <h3 class="scard-title" data-astro-cid-gwcaf7bw>The Hegel Tapes</h3> <p class="scard-work" data-astro-cid-gwcaf7bw>Thinking With… G. W. F. Hegel’s <em data-astro-cid-gwcaf7bw>Phenomenology of Spirit (Preface)</em></p>  </div> </a> <a class="scard" href="/episodes/a-response-to-bo-burnhams-inside" style="--accent:#8C2B1B; --accent-ink:#F6F0E1" data-astro-cid-gwcaf7bw> <div class="scard-cover" data-astro-cid-gwcaf7bw> <img src="/covers/cards/bo-burnham-inside.jpg" alt="A response to Bo Burnham's Inside cover art" loading="lazy" width="600" height="600" data-astro-cid-gwcaf7bw>  </div> <div class="scard-body" data-astro-cid-gwcaf7bw>  <span class="scard-no" data-astro-cid-gwcaf7bw>Special episode</span> <h3 class="scard-title" data-astro-cid-gwcaf7bw>A response to Bo Burnham&#39;s Inside</h3> <p class="scard-work" data-astro-cid-gwcaf7bw>Thinking With… <em data-astro-cid-gwcaf7bw>Bo Burnham’s Inside</em></p>  </div> </a>  </div> <a class="prov-card" style="--cover:url(/covers/provocation-9-28.jpg);--focus:center bottom" href="/provocations" aria-label="Provocations" data-astro-cid-j7pv25f6> <div class="prov-art" aria-hidden="true" data-astro-cid-j7pv25f6></div> <div class="prov-pane" data-astro-cid-j7pv25f6> <span class="tag-art" data-astro-cid-5vzo3u7m>Provocations</span>  <span class="prov-header" data-astro-cid-j7pv25f6>November 24, 2026</span> <p class="prov-text" data-astro-cid-j7pv25f6>Multinational corporations treat our attention as an extraordinarily valuable resource while many of us simply “kill time” with it.  What if we treated it with half the care that they do?</p> </div> </a>  </div> </section>  </main> <footer class="site-footer" data-astro-cid-sz7xmlte> <div class="wrap foot-row" data-astro-cid-sz7xmlte> <span class="brand-mark" data-astro-cid-sz7xmlte><span class="brand-word" data-astro-cid-sz7xmlte>Thinking</span><span class="brand-with" data-astro-cid-sz7xmlte>With</span><span class="ellip" data-astro-cid-sz7xmlte>…</span></span> <span class="listen-line" data-astro-cid-sz7xmlte> <span class="listen-label" data-astro-cid-sz7xmlte>listen to us on</span> <a href="https://podcasts.apple.com/us/podcast/thinking-with-a-rhetorical-theory-podcast/id1554914351" target="_blank" rel="noopener" data-astro-cid-sz7xmlte>Apple Podcasts</a> <a href="https://open.spotify.com/show/2LgqapM9QT9qYHAPVQ4p8K" target="_blank" rel="noopener" data-astro-cid-sz7xmlte>Spotify</a> <a href="https://anchor.fm/s/4d44a168/podcast/rss" target="_blank" rel="noopener" data-astro-cid-sz7xmlte>RSS</a> </span> </div> </footer>   <!-- one podcast plays at a time: starting any <audio> pauses the others (john m, 2026-10) --> <script>
+      document.addEventListener(
+        'play',
+        (e) => {
+          const el = e.target;
+          if (!el || el.tagName !== 'AUDIO') return;
+          for (const a of document.querySelectorAll('audio')) {
+            if (a !== el && !a.paused) a.pause();
+          }
+        },
+        true
+      );
+    </script> <script>
+      // Podcast player extras (nstreet, 2026-12): 15s skip buttons, and a
+      // timestamp tooltip that follows the cursor over the native seek bar.
+      (() => {
+        const fmt = (s) => {
+          s = Math.max(0, Math.floor(s || 0));
+          const h = Math.floor(s / 3600);
+          const m = Math.floor((s % 3600) / 60);
+          const sec = s % 60;
+          return h
+            ? `${h}:${String(m).padStart(2, '0')}:${String(sec).padStart(2, '0')}`
+            : `${m}:${String(sec).padStart(2, '0')}`;
+        };
+
+        // Native control insets differ by engine; Chromium's elapsed-time label
+        // pushes the timeline well right of the play button (measured on macOS).
+        const chromium = /Chrome|Chromium|Edg\//.test(navigator.userAgent);
+        const leftInset = chromium ? 155 : 55;
+        const rightInset = chromium ? 92 : 80;
+
+        const tip = document.createElement('div');
+        tip.className = 'p-time-tip';
+        tip.hidden = true;
+        document.body.appendChild(tip);
+        window.addEventListener('scroll', () => { tip.hidden = true; }, { passive: true });
+
+        for (const audio of document.querySelectorAll('.ep-player audio')) {
+          if (audio.dataset.enhanced) continue;
+          audio.dataset.enhanced = '1';
+
+          const shell = document.createElement('div');
+          shell.className = 'p-shell';
+          audio.before(shell);
+          shell.appendChild(audio);
+
+          const btns = document.createElement('div');
+          btns.className = 'p-btns';
+          for (const [delta, label, name] of [
+            [-15, '−15s', 'Back 15 seconds'],
+            [15, '+15s', 'Forward 15 seconds'],
+          ]) {
+            const b = document.createElement('button');
+            b.type = 'button';
+            b.className = 'p-btn';
+            b.textContent = label;
+            b.setAttribute('aria-label', name);
+            b.addEventListener('click', () => {
+              const end = Number.isFinite(audio.duration) ? audio.duration : Infinity;
+              audio.currentTime = Math.min(Math.max(0, audio.currentTime + delta), end);
+            });
+            btns.appendChild(b);
+          }
+          shell.appendChild(btns);
+
+          audio.addEventListener('pointermove', (e) => {
+            const r = audio.getBoundingClientRect();
+            const left = Math.min(leftInset, r.width * 0.55);
+            const right = Math.min(rightInset, r.width * 0.35);
+            const usable = r.width - left - right;
+            const d = audio.duration;
+            if (usable <= 4 || !Number.isFinite(d) || d <= 0) { tip.hidden = true; return; }
+            const x = e.clientX - r.left;
+            if (x < left || x > r.width - right) { tip.hidden = true; return; }
+            const ratio = Math.min(1, Math.max(0, (x - left) / usable));
+            tip.textContent = fmt(ratio * d);
+            tip.style.left = `${e.clientX}px`;
+            tip.style.top = `${Math.max(4, r.top - 30)}px`;
+            tip.hidden = false;
+          });
+          audio.addEventListener('pointerleave', () => { tip.hidden = true; });
+        }
+      })();
+    </script> </body> </html> 
